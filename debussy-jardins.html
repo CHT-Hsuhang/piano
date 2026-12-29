@@ -63,7 +63,7 @@ const chapters=[
 const defaults=chapters.map(x=>x[0])
 try{let a=JSON.parse(localStorage.getItem('opus2026-anchors-v2'));if(a?.length===8&&a.every((v,i)=>Number.isFinite(v)&&v<duration&&(i?v>a[i-1]:v===0)))a.forEach((v,i)=>chapters[i][0]=v)}catch{}
 const paths={sun:'M12 7a5 5 0 1 1 0 10 5 5 0 1 1 0-10M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',rain:'M6 15a5 5 0 1 1 1-10 6 6 0 0 1 11 3 4 4 0 0 1 0 8M9 14l-2 5m6-4-2 6m6-3-1 3',full:'M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 11v6m0-10v.4',next:'M9 6l6 6-6 6',star:'M10 3q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9M19 2v6m-3-3h6',loop:'M4 10V8q0-3 3-3h13l-3-3m3 3-3 3M20 14v2q0 3-3 3H4l3 3m-3-3 3-3',sound:'M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12',mute:'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5',close:'M5 5l14 14M5 19 19 5',move:'M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4',play:'M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z',pause:'M6 4h4v16H6ZM14 4h4v16h-4Z'}
-function icon(n){let skip=['back','forward'].includes(n);return '<svg style="vertical-align:middle" viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause'].includes(n)?'currentColor':'none')+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+(skip?'<path transform="'+(n=='forward'?'translate(24 0) scale(-1 1)':'')+'" d="M4 8a9 9 0 1 1-1 7M4 3v5h5"/><text x="12" y="16" text-anchor="middle" font-size="9" fill="currentColor" stroke="none">10</text>':'<path d="'+paths[n]+'"/>')+'</svg>'}
+function icon(n){let skip=['back','forward'].includes(n);return '<svg width="22" height="22" style="vertical-align:middle" viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause'].includes(n)?'currentColor':'none')+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+(skip?'<path transform="'+(n=='forward'?'translate(24 0) scale(-1 1)':'')+'" d="M4 8a9 9 0 1 1-1 7M4 3v5h5"/><text x="12" y="16" text-anchor="middle" font-size="9" fill="currentColor" stroke="none">10</text>':'<path d="'+paths[n]+'"/>')+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
 $('info').onclick=()=>$('about').showModal()
 
@@ -132,7 +132,7 @@ function saveTimes(){try{localStorage.setItem('opus2026-anchors-v2',JSON.stringi
 $('listen').onclick=()=>{listing();$('guide').showModal()}
 $('restore').onclick=()=>{defaults.forEach((v,j)=>chapters[j][0]=v);saveTimes();listing();$('help').textContent='已還原預估時間。'}
 weather=0
-let label='',before=0
+let label='',weatherIcon='',weatherSvg=null,weatherTxt=null,before=0
 $('weather').onclick=()=>{let p=$('climate'),h=p.hidden;closePanels();p.hidden=!h}
 $('weather').title='切換天氣模式'
 for(let [i,name] of ['隨樂變化','固定小雨','固定暴雨','固定晴天','靜止畫面'].entries()){
@@ -268,7 +268,7 @@ let rain=[base,.12,1,0,0][weather],sun=weather===0?light:+(weather===3)
 let level=weather===0?base:rain
 let name=weather===4?'靜止':sun>.68?'放晴':level<.24?'小雨':level<.51?'中雨':level<.81?'大雨':'暴雨'
 let txt=(weather===0?'隨樂 · ':'')+name
-if(label!==txt){label=txt;$('weather').innerHTML=icon(sun>.68?'sun':'rain')+txt}
+if(label!==txt){label=txt;const want=sun>.68?'sun':'rain';if(!weatherSvg){$('weather').innerHTML=icon(want)+'<span></span>';weatherSvg=$('weather').firstChild;weatherTxt=$('weather').lastChild;weatherIcon=want}else if(weatherIcon!==want){weatherSvg.innerHTML='<path d="'+paths[want]+'"/>';weatherIcon=want}weatherTxt.textContent=txt}
 let storm=ease((level-.18)/.82)
 $('bg').style.filter='saturate('+(1-.34*storm+.34*sun)+') brightness('+(1-.35*storm+.14*sun)+') sepia('+sun*.23+')'
 g.fillStyle='rgba(11,31,71,'+storm*.38+')';g.fillRect(0,0,w,h)
