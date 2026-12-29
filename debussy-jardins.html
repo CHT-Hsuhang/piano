@@ -140,23 +140,26 @@ let b=document.createElement('button');b.innerText=name;b.onclick=()=>{weather=i
 const drops=Array.from({length:2100},()=>[rand(),rand(),.32+rand()**2])
 function sunshine(s){
 if(s<=.002)return
-g.save();g.globalCompositeOperation='screen'
+g.save()
 let x=w*(w<h?.78:.59),y=h*.125
 let glow=g.createRadialGradient(x,y,0,x,y,h*.85)
-for(let [v,col] of [[0,'#fff4c8'],[.08,'#ffeaabcc'],[.26,'#ffd46e88'],[.62,'#ffae4033'],[1,'#ffbb4600']])glow.addColorStop(v,col)
-g.globalAlpha=s*.92;g.fillStyle=glow;g.fillRect(0,0,w,h)
-if(s>.1){
-let ray=ease((s-.1)/.7),mob=w<h?.55:1
+glow.addColorStop(0,'rgba(255,246,204,'+(.72*s)+')')
+glow.addColorStop(.18,'rgba(255,224,130,'+(.42*s)+')')
+glow.addColorStop(.55,'rgba(255,190,90,'+(.16*s)+')')
+glow.addColorStop(1,'rgba(255,187,70,0)')
+g.fillStyle=glow;g.fillRect(0,0,w,h)
+if(s>.35){
+let ray=ease((s-.35)/.55)*(w<h?.55:1)
 g.translate(x,y)
-for(let j=0;j<9;j++){
-g.save();g.rotate(.16+j*.13+.02*sin(clock*.32+j))
-let l=h*(.5+.28*cos(2.3*j)),b=l*(.07+.03*sin(j*5.3))
-let grad=g.createLinearGradient(0,0,0,l);grad.addColorStop(0,'#ffe8a680');grad.addColorStop(.45,'#ffd87a44');grad.addColorStop(1,'#ffc85500')
+for(let j=0;j<7;j++){
+g.save();g.rotate(.2+j*.16+.02*sin(clock*.32+j))
+let l=h*(.48+.24*cos(2.3*j)),b=l*(.08+.03*sin(j*5.3))
+let grad=g.createLinearGradient(0,0,0,l)
+grad.addColorStop(0,'rgba(255,235,170,'+(.18*ray)+')')
+grad.addColorStop(.5,'rgba(255,214,120,'+(.09*ray)+')')
+grad.addColorStop(1,'rgba(255,200,85,0)')
 g.fillStyle=grad
-g.globalAlpha=ray*mob*(.12+.04*sin(j+clock*.45))
-g.beginPath();g.moveTo(0,0);g.lineTo(b*1.55,l);g.lineTo(-b*1.55,l);g.fill()
-g.globalAlpha=ray*mob*(.16+.05*sin(j+clock*.45))
-g.beginPath();g.moveTo(0,0);g.lineTo(b*.75,l*.88);g.lineTo(-b*.75,l*.88);g.fill()
+g.beginPath();g.moveTo(0,0);g.lineTo(b,l);g.lineTo(-b,l);g.fill()
 g.restore()}}
 g.restore()}
 const lights=Array.from({length:60},()=>[rand()*20-10,rand()*4-1.7,2+rand()*9,rand()*7])
