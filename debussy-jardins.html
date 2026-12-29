@@ -19,11 +19,11 @@ dialog{background:#092c39;color:ivory;border:1px solid #fff3;border-radius:24px;
 @media(max-width:350px){#weather svg{display:none}.brand{font-size:13px}}
 aside{position:fixed;right:2vw;bottom:24vh;width:clamp(230px,21vw,360px);z-index:2;background:#032334e8;border:1px solid #fff4;overflow:hidden;border-radius:15px;box-shadow:0 6px 24px #0017}
 aside div{display:flex;font-size:12px;justify-content:space-between;padding:7px 10px;gap:5px}iframe{display:block;width:100%;height:200px;border:none}
-#listen{display:block;text-align:left;height:auto;border-radius:8px;padding:7px 0;line-height:1.7;margin-top:3vh;text-shadow:0 2px 5px #001726}
+#listen{display:block;text-align:left;height:auto;border-radius:10px;padding:7px 0;line-height:1.7;margin-top:3vh;text-shadow:0 2px 5px #001726;transition:none;-webkit-tap-highlight-color:transparent;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;background-clip:padding-box}
 #listenTitle{font-weight:600;color:var(--mint);letter-spacing:2px;font-size:19px}#sectionNo{margin-left:12px;font-size:13px}#listenTip{display:block;font-size:16px}
 #list>div{display:flex;align-items:center;border-bottom:1px solid #fff2;justify-content:space-between}#list button{float:none;font-size:14px}#list small,#restore{color:var(--mint)}#list button+button{font-size:12px;color:#ffdf88}dialog{max-height:88dvh}main{top:18vh}
 @media(max-width:1050px) and (orientation:landscape){aside{right:1vw;width:205px;bottom:25vh}#listenTip,}
-@media(orientation:portrait){aside{width:202px;top:11vh;right:3vw;bottom:auto}aside div{font-size:11px;padding:6px}main{top:14vh}#listen{position:fixed;left:5vw;bottom:max(224px,29vh);background:#021f32a8;padding:5px 10px;width:auto;max-width:90vw}#listenTip{font-size:14px}#listenTitle{font-size:16px}}
+@media(orientation:portrait){aside{width:202px;top:11vh;right:3vw;bottom:auto}aside div{font-size:11px;padding:6px}main{top:14vh}#listen{position:fixed;left:5vw;bottom:max(224px,29vh);background:#021f32cc;padding:5px 10px;width:auto;max-width:90vw;overflow:hidden;isolation:isolate}#listenTip{font-size:14px}#listenTitle{font-size:16px}}
 @media(max-width:600px) and (orientation:portrait){h1{font-size:clamp(28px,9vw,49px)}main i{display:block;font-size:16px;width:30vw}.eyebrow{font-size:11px;letter-spacing:0}.eyebrow:before{display:none}}
 @media(max-height:620px) and (orientation:landscape){aside{top:16vh;bottom:auto;width:202px}#listen{margin:0}#listenTitle,#listenTip{font-size:13px}main{top:15vh}#task .row{font-size:12px}}
 @media(max-height:380px) and (orientation:landscape){aside div,#listenTip,main i{display:none}aside{top:14vh}}
